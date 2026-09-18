@@ -1,0 +1,55 @@
+# Build / Autotools
+*.o
+*.lo
+*.la
+.libs/
+.deps/
+autom4te.cache/
+config.log
+config.status
+config.cache
+libtool
+
+# Generated build files
+Makefile
+Makefile.in
+aclocal.m4
+stamp-h1
+compile
+depcomp
+install-sh
+missing
+
+# Generated translation files
+po/Makefile
+po/Makefile.in
+po/*.gmo
+po/stamp-it
+po/POTFILES
+
+# Local backups
+*.bak
+*.bak-*
+*.orig
+*.rej
+
+# Local runtime/configuration
+*.mcd
+*.sav
+
+# IDE/editor files
+*~
+.vscode/
+.idea/
+
+# Local build outputs
+gui/pcsxr
+libpcsxcore/libpcsxcore.a
+plugins/*/cfgDF*
+plugins/*/cfgBladeSio1
+plugins/dfxvideo/draw.c.working-*
+config.guess
+config.sub
+configure
+ltmain.sh
+include/

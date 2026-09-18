@@ -1007,7 +1007,6 @@ void CreateDisplay(void)
 
  int yuv_port = -1, yuv_id = -1;
  int rgb_port = -1, rgb_id = -1;
- int xv_depth = 0;
 
  // Open display
  display = XOpenDisplay(NULL);
@@ -1064,18 +1063,10 @@ void CreateDisplay(void)
        {
          rgb_port = p;
          rgb_id = fo[j].id;
-         xv_depth = fo[j].depth;
-         printf("RGB mode found.  id: %x, depth: %d\n", xv_id, xv_depth);
-         
-         if (xv_depth != depth) {
-           printf("Warning: Depth does not match screen depth (%d)\n", depth);
-         }
-         else {
-           //break out of loops
-           j = formats;
-           p = p_num_ports;
-           i = p_num_adaptors;
-         }
+         //break out of loops
+         j = formats;
+         p = p_num_ports;
+         i = p_num_adaptors;
        }
 
        // Are we searching for a specific mode?
@@ -1088,7 +1079,6 @@ void CreateDisplay(void)
          } else if (fo[j].type == XvRGB) {
            xv_id = rgb_id = fo[j].id;
            xv_port = rgb_port = p;
-           //xv_depth = fo[j].depth;
            use_yuv = False;
          }
          // Get out
@@ -1117,13 +1107,6 @@ void CreateDisplay(void)
  {
    use_yuv = True;
    printf("RGB not found. Using YUV.\n");
-   xv_port = yuv_port;
-   xv_id = yuv_id;
- }
- else if (xv_depth && xv_depth != depth && yuv_port != -1)
- {
-   use_yuv = True;
-   printf("Acceptable RGB mode not found.  Using YUV.\n");
    xv_port = yuv_port;
    xv_id = yuv_id;
  }

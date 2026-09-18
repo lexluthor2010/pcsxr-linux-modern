@@ -1,0 +1,27 @@
+diff --git a/plugins/dfxvideo/draw.c b/plugins/dfxvideo/draw.c
+index 73d0fef..335f207 100755
+--- a/plugins/dfxvideo/draw.c
++++ b/plugins/dfxvideo/draw.c
+@@ -1065,7 +1065,7 @@ void CreateDisplay(void)
+          rgb_port = p;
+          rgb_id = fo[j].id;
+          xv_depth = fo[j].depth;
+-         printf("RGB mode found.  id: %x, depth: %d\n", xv_id, xv_depth);
++         printf("RGB mode found.  id: %x, depth: %d\n", rgb_id, xv_depth);
+
+          if (xv_depth != depth) {
+            printf("Warning: Depth does not match screen depth (%d)\n", depth);
+@@ -1120,13 +1120,6 @@ void CreateDisplay(void)
+    xv_port = yuv_port;
+    xv_id = yuv_id;
+  }
+- else if (xv_depth && xv_depth != depth && yuv_port != -1)
+- {
+-   use_yuv = True;
+-   printf("Acceptable RGB mode not found.  Using YUV.\n");
+-   xv_port = yuv_port;
+-   xv_id = yuv_id;
+- }
+  else if (rgb_port != -1) {
+    xv_port = rgb_port;
+    xv_id = rgb_id;

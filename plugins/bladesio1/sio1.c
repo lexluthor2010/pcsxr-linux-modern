@@ -21,6 +21,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include <unistd.h>
+#include <sys/wait.h>
 
 #if defined _WINDOWS
 #include "stdafx.h"
@@ -52,7 +54,7 @@ static const unsigned char build	= 1;
 
 static void (CALLBACK *irqCallback)() = 0;
 
-Settings settings;
+extern Settings settings;
 
 /* sio status flags.
  */

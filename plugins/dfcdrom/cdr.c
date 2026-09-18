@@ -1,3 +1,4 @@
+#include <sys/wait.h>
 /*
  * Copyright (c) 2010, Wei Mingzhi <whistler_wmz@users.sf.net>.
  * All Rights Reserved.

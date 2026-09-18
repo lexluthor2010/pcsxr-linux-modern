@@ -106,7 +106,7 @@ void ConfigurePlugins() {
 		return;
 	}
 
-	UpdatePluginsBIOS_UpdateGUI(builder);
+	UpdatePluginsBIOS_UpdateGUI();
 
 	ConfDlg = GTK_WIDGET(gtk_builder_get_object(builder, "ConfDlg"));
 	
@@ -222,7 +222,7 @@ void OnConf_Net() {
 	
 	gtk_widget_show (NetDlg);
 
-	FindNetPlugin(builder);
+	FindNetPlugin();
 
 	/* Setup a handler for when Close or Cancel is clicked */
 	g_signal_connect_data(G_OBJECT(NetDlg), "response",
@@ -487,7 +487,7 @@ static void OnPluginPath_Changed(GtkWidget *wdg, gpointer data) {
 	strcpy(Config.PluginsDir, path);
 
     UpdatePluginsBIOS();
-	UpdatePluginsBIOS_UpdateGUI(data);
+	UpdatePluginsBIOS_UpdateGUI();
 
 	g_free(path);
 }
@@ -503,7 +503,7 @@ static void OnBiosPath_Changed(GtkWidget *wdg, gpointer data) {
 	strcpy(Config.BiosDir, foldername);
 
 	UpdatePluginsBIOS();
-	UpdatePluginsBIOS_UpdateGUI(data);
+	UpdatePluginsBIOS_UpdateGUI();
 
 	g_free(foldername);
 }

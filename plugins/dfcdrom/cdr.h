@@ -227,7 +227,7 @@ void lba_to_msf(unsigned int s, unsigned char *msf);
 void DecodeRawSubData(unsigned char *subbuffer);
 unsigned short calcCrc(unsigned char *d, int len);
 
-int OpenCdHandle();
+int OpenCdHandle(const char *dev);
 void CloseCdHandle();
 int IsCdHandleOpen();
 long GetTN(unsigned char *buffer);

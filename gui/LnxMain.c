@@ -36,6 +36,9 @@
 #include "Linux.h"
 #include "ConfDlg.h"
 
+char cfgfile[MAXPATHLEN];
+char cfgfile_basename[MAXPATHLEN];
+
 #ifdef ENABLE_NLS
 #include <locale.h>
 #endif
@@ -361,7 +364,7 @@ int main(int argc, char *argv[]) {
 
 	// try to load config
 	// if the config file doesn't exist
-	if (LoadConfig() == -1) {
+	if (LoadConfig(&Config) == -1) {
 		if (!UseGui) {
 			printf(_("PCSXR cannot be configured without using the GUI -- you should restart without -nogui.\n"));
 			return 1;

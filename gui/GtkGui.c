@@ -32,6 +32,7 @@
 #include "Linux.h"
 
 #include "../libpcsxcore/plugins.h"
+#include "../libpcsxcore/cdrom.h"
 #include "../libpcsxcore/cheat.h"
 
 #include "MemcardDlg.h"
@@ -49,7 +50,7 @@ void OnEmu_Reset();
 void OnEmu_Shutdown();
 void OnEmu_SwitchImage();
 void OnHelp_Help();
-void OnHelp_About();
+void OnHelp_About(GtkWidget *widget, gpointer user_data);
 void OnDestroy();
 void OnFile_Exit();
 

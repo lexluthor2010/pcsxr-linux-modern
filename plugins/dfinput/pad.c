@@ -17,6 +17,7 @@
  */
 
 #include "pad.h"
+#include <sys/wait.h>
 #if !SDL_VERSION_ATLEAST(2,0,0) && defined(__linux__)
 #include <linux/input.h>
 #include <sys/file.h>
