@@ -53,3 +53,8 @@ config.sub
 configure
 ltmain.sh
 include/
+!libpcsxcore/libchdr/include/
+!libpcsxcore/libchdr/include/**
+!libpcsxcore/libchdr/deps/lzma-26.02/include/
+!libpcsxcore/libchdr/deps/lzma-26.02/include/**
+libpcsxcore/libchdr/include/libchdr/cdrom.h.backup-before-guard-fix-20261222

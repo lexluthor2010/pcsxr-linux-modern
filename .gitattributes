@@ -1,0 +1,2 @@
+# Preserve upstream libchdr formatting; ignore whitespace diagnostics only here.
+libpcsxcore/libchdr/** -whitespace

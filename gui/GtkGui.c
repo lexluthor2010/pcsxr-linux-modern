@@ -735,7 +735,10 @@ static gchar *Open_Iso_Proc() {
 	gtk_file_filter_add_pattern(psxfilter, "*.PBP");
 	gtk_file_filter_add_pattern(psxfilter, "*.CBN");
 	gtk_file_filter_add_pattern(psxfilter, "*.ecm");
-	gtk_file_filter_set_name(psxfilter, _("PSX Image Files (*.bin, *.img, *.mdf, *.iso, *.ecm, *.cue, *.pbp, *.cbn)"));
+	gtk_file_filter_add_pattern(psxfilter, "*.ECM");
+	gtk_file_filter_add_pattern(psxfilter, "*.chd");
+	gtk_file_filter_add_pattern(psxfilter, "*.CHD");
+	gtk_file_filter_set_name(psxfilter, _("PSX Image Files (*.bin, *.img, *.mdf, *.iso, *.ecm, *.chd, *.cue, *.pbp, *.cbn)"));
 	gtk_file_chooser_add_filter(GTK_FILE_CHOOSER (chooser), psxfilter);
 
 	allfilter = gtk_file_filter_new();

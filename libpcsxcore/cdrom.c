@@ -132,8 +132,8 @@ enum seeked_state {
 
 static struct CdrStat stat;
 
-extern unsigned int msf2sec(const char *msf);
-extern void sec2msf(unsigned int s, const char *msf);
+extern unsigned int msf2sec(const void *msf);
+extern void sec2msf(unsigned int s, void *msf);
 
 // for that weird psemu API..
 static unsigned int fsm2sec(const u8 *msf) {

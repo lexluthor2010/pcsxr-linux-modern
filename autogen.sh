@@ -6,10 +6,9 @@ echo "Rebuilding ./configure with autoreconf..."
 if [ ! -d "include" ]; then
   mkdir "include"
 fi
-autoreconf -f -i
-if [ $? -ne 0 ]; then
-  echo "autoreconf failed"
-  exit $?
+if ! autoreconf -f -i; then
+  echo "autoreconf failed" >&2
+  exit 1
 fi
 
 ./configure --enable-maintainer-mode "$@"

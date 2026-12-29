@@ -66,40 +66,49 @@
 //
 
 
+#include <stdint.h>
+
 #define MAX(x, y) (((x) > (y)) ? (x) : (y))
 #define ECM_HEADER_SIZE 4
 
-u32 len_decoded_ecm_buffer=0; // same as decoded ECM file length or 2x size
-u32 len_ecm_savetable=0; // same as sector count of decoded ECM file or 2x count
+/* Seekable decoded ECM cache.
+ * The default backend uses a temporary file.
+ * ENABLE_ECM_FULL selects independently allocated RAM blocks.
+ */
+#define ECM_CACHE_BLOCK_SIZE (128U * 1024U * 1024U)
 
-#ifdef ENABLE_ECM_FULL //setting this makes whole ECM to be decoded in-memory meaning buffer could eat up to 700 MB of memory
-u32 decoded_ecm_sectors=1; // initially sector 1 is always decoded
-#else
-u32 decoded_ecm_sectors=0; // disabled
-#endif
+typedef struct ECMCache {
+    FILE *file;
+    unsigned char **blocks;
+    size_t block_count;
+    size_t size;
+    size_t position;
+} ECMCache;
 
-boolean ecm_file_detected = FALSE;
-u32 prevsector;
+/* One entry per compressed ECM record, not per decoded sector. */
+typedef struct ECMIndexEntry {
+    uint64_t logical_offset;
+    uint64_t physical_offset;
+    uint64_t output_size;
+    uint32_t unit_count;
+    uint32_t input_unit_size;
+    uint32_t output_unit_size;
+    uint8_t type;
+} ECMIndexEntry;
 
-FILE* decoded_ecm = NULL;
-void *decoded_ecm_buffer;
-
-// Function that is used to read CD normally
-int (*cdimg_read_func_o)(FILE *f, unsigned int base, void *dest, int sector) = NULL;
-
-typedef struct ECMFILELUT {
-    s32 sector;
-    s32 filepos;
-} ECMFILELUT;
-
-ECMFILELUT* ecm_savetable = NULL;
-
-static const size_t ECM_SECTOR_SIZE[4] = {
-    1,
-    2352,
-    2336,
-    2336
-};
+/* Per-physical-file ECM decoding state. */
+typedef struct ECMContext {
+    u32 sector_count;
+    u32 decoded_sectors;
+    u32 len_decoded_buffer;
+    ECMCache decoded_cache;
+    ECMIndexEntry *index;
+    size_t index_count;
+    uint64_t logical_size;
+    int (*read_func_o)(FILE *f, unsigned int base, void *dest, int sector);
+    boolean detected;
+    unsigned int refcount;
+} ECMContext;
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -253,6 +262,12 @@ static void reconstruct_sector(
         break;
     case 2:
     case 3:
+        //
+        // Mode 2 address is not stored in the ECM stream.
+        //
+        sector[0x00C] = 0x00;
+        sector[0x00D] = 0x00;
+        sector[0x00E] = 0x00;
         //
         // Mode
         //

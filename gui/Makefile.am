@@ -28,4 +28,4 @@ pcsxr_SOURCES = \
 
 pcsxr_LDADD = \
 	../libpcsxcore/libpcsxcore.a \
-	$(GTK3_LIBS) -lpthread -lz -lm -lXext -lXtst
+	$(GTK3_LIBS) $(ZSTD_LIBS) -lpthread -lz -lm -lXext -lXtst

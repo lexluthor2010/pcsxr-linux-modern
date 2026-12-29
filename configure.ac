@@ -26,6 +26,11 @@ AC_DEFINE_UNQUOTED([GETTEXT_PACKAGE], ["${GETTEXT_PACKAGE}"], [gettext domain])
 PKG_CHECK_MODULES(GLIB2, glib-2.0 >= 2.20, [], AC_MSG_ERROR([*** glib2 >= 2.20 not found!]))
 PKG_CHECK_MODULES(GTK3, gtk+-3.0 , [], AC_MSG_ERROR([*** libgtk3 >= 3.0 not found!]))
 
+dnl CHD support: use the system Zstandard library.
+PKG_CHECK_MODULES([ZSTD], [libzstd >= 1.5.0], [],
+    [AC_MSG_ERROR([*** libzstd >= 1.5.0 not found!])])
+
+
 PKG_CHECK_MODULES([SDL2], [sdl2 >= 2.0.0],
    [AC_DEFINE([HAVE_SDL2], [1], [Use SDL2])],
    [PKG_CHECK_MODULES([SDL], [sdl >= 1.2.12],
@@ -179,6 +184,13 @@ if test "$BUILD_CCDDA" = "yes"; then
 	#AC_CHECK_LIB(avcodec  ,[main],AC_DEFINE([HAVE_LIBAVCODEC],   [1], [ ]),AC_MSG_ERROR([$errormsgl]))
 	#AC_CHECK_LIB(swscale  ,[main],AC_DEFINE([HAVE_LIBSWSCALE],   [1], [ ]),AC_MSG_ERROR([$errormsgl]), [-lavutil])
 	#AC_CHECK_LIB(avdevice ,[main],AC_DEFINE([HAVE_LIBAVDEVICE],  [1], [ ]),AC_MSG_ERROR([$errormsgl]), [-lavcodec -lavutil -lavformat])
+fi
+
+AC_ARG_ENABLE(ecm-full, [  --enable-ecm-full       decode ECM images into RAM blocks (default=no)],
+[ BUILD_ECM_FULL="$enableval" ],[ BUILD_ECM_FULL="no" ])
+
+if test "$BUILD_ECM_FULL" = "yes"; then
+	AC_DEFINE([ENABLE_ECM_FULL], [1], [Decode ECM images into RAM blocks.])
 fi
 
 AM_CONDITIONAL(X86_NASM, false)
